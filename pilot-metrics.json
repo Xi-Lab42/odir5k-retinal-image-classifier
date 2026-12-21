@@ -1,0 +1,138 @@
+{
+  "status": "exploratory internal, recorded-patient-ID-disjoint image-level educational pilot; no external or clinical validation",
+  "dataset": {
+    "source": "andrewmvd/ocular-disease-recognition-odir5k",
+    "mirror_version": 2,
+    "raw_images": 6392,
+    "raw_recorded_ids": 3358,
+    "raw_recorded_both_eye_pairs": 3034
+  },
+  "run": {
+    "epochs_completed": 3,
+    "thread_count": 7,
+    "seed": 42,
+    "input_size_pixels": 128,
+    "threshold_chosen_on": "validation",
+    "threshold": 0.58,
+    "objective": "balanced accuracy",
+    "candidate_grid": [
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5,
+      0.52,
+      0.54,
+      0.56,
+      0.58,
+      0.6,
+      0.62,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.72,
+      0.74,
+      0.76,
+      0.78,
+      0.8
+    ],
+    "weights": "imagenet",
+    "backbone_frozen": true,
+    "checkpoint_rule": "maximum validation ROC-AUC",
+    "checkpoint_epoch": 3,
+    "software": {
+      "tensorflow": "2.18.1",
+      "numpy": "2.0.2"
+    }
+  },
+  "audit": {
+    "cohort_filters": {
+      "csv_rows": 6392,
+      "duplicate_metadata_rows": 0,
+      "removed_duplicate_pixel_images": 0,
+      "quality_flag_images": 173,
+      "unmapped_or_ambiguous_keyword_images": 141,
+      "uncertain_keyword_images": 41,
+      "included_images": 6037
+    },
+    "parts": {
+      "train": {
+        "eye_counts": {
+          "NORMAL": 1972,
+          "ANNOTATED_ABNORMAL": 2253
+        },
+        "retained_source_patient_ids": 2284,
+        "connected_patient_groups": 2284
+      },
+      "validation": {
+        "eye_counts": {
+          "NORMAL": 423,
+          "ANNOTATED_ABNORMAL": 481
+        },
+        "retained_source_patient_ids": 490,
+        "connected_patient_groups": 490
+      },
+      "internal_test": {
+        "eye_counts": {
+          "NORMAL": 423,
+          "ANNOTATED_ABNORMAL": 485
+        },
+        "retained_source_patient_ids": 490,
+        "connected_patient_groups": 490
+      }
+    },
+    "asserted_disjoint": [
+      "recorded_patient_id",
+      "duplicate-linked_patient_group",
+      "decoded_pixel_hash"
+    ],
+    "split_seeds": [
+      42,
+      43
+    ],
+    "test_status": "internal exploratory, not external clinical validation"
+  },
+  "validation": {
+    "TN": 357,
+    "FP": 66,
+    "FN": 238,
+    "TP": 243,
+    "sensitivity": 0.5051975051975052,
+    "specificity": 0.8439716312056738,
+    "positive_precision": 0.7864077669902912,
+    "accuracy": 0.6637168141592921,
+    "balanced_accuracy": 0.6745845682015894,
+    "roc_auc": 0.7245248521844267,
+    "average_precision": 0.7818822293833698
+  },
+  "internal_test": {
+    "TN": 358,
+    "FP": 65,
+    "FN": 248,
+    "TP": 237,
+    "sensitivity": 0.488659793814433,
+    "specificity": 0.8463356973995272,
+    "positive_precision": 0.7847682119205298,
+    "accuracy": 0.6552863436123348,
+    "balanced_accuracy": 0.66749774560698,
+    "roc_auc": 0.7412151787672735,
+    "average_precision": 0.7909106561747254
+  },
+  "label_encoding": {
+    "0": "NORMAL",
+    "1": "ANNOTATED_ABNORMAL"
+  },
+  "confusion_matrix_orientation": "rows=actual, columns=predicted; labels [NORMAL, ANNOTATED_ABNORMAL]"
+}
